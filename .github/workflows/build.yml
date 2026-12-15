@@ -11,13 +11,16 @@ on:
   schedule:
     - cron: '0 6 * * 1' # weekly (every monday at 6 am UTC)
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 5
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: setup DepotDownloader
         shell: bash
@@ -37,7 +40,7 @@ jobs:
           mv DedicatedServer64 .GameBinaries
 
       - name: setup dotnet
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
 
