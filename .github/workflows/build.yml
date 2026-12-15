@@ -26,7 +26,7 @@ jobs:
           cd depotdownloader
           url=$(curl -s 'https://api.github.com/repos/SteamRE/DepotDownloader/releases/latest' | grep 'browser_' | cut -d'"' -f4 | grep windows-x64)
           curl -L "$url" > depotdownloader.zip
-          unzip depotdownloader.zip
+          pwsh -Command "Expand-Archive -Path depotdownloader.zip -DestinationPath ."
 
       - name: setup Space Engineers
         shell: bash
